@@ -4,7 +4,6 @@ version = "0.1.0"
 edition = "2021"
 description = "A tiny full-screen terminal notepad backed by SQLite"
 license = "MIT"
-repository = "https://github.com/jwverney/shellnote"
 readme = "README.md"
 authors = ["James Verney"]
 keywords = ["terminal", "notes", "tui", "sqlite", "neovim"]
