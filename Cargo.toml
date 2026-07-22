@@ -1,0 +1,26 @@
+[package]
+name = "shellnote"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny full-screen terminal notepad backed by SQLite"
+license = "MIT"
+repository = "https://github.com/jwverney/shellnote"
+readme = "README.md"
+authors = ["James Verney"]
+keywords = ["terminal", "notes", "tui", "sqlite", "neovim"]
+categories = ["command-line-utilities", "text-editors"]
+
+[dependencies]
+anyhow = "1.0"
+chrono = "0.4"
+crossterm = "0.28"
+dirs = "6.0"
+ratatui = "0.29"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+signal-hook = "0.3"
+toml = "0.8"
+unicode-width = "0.2"
+
+[dev-dependencies]
+tempfile = "3.15"

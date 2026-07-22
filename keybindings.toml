@@ -1,0 +1,34 @@
+[general]
+normal_mode = "Esc"
+
+[normal]
+insert = "i"
+open_below = "o"
+visual = "v"
+visual_line = "V"
+command = ":"
+undo = "u"
+redo = "C-r"
+paste = "p"
+delete_line = "dd"
+file_browser = '\fb'
+find_files = '\ff'
+live_grep = '\fg'
+left = ["h", "Left"]
+down = ["j", "Down"]
+up = ["k", "Up"]
+right = ["l", "Right"]
+line_start = ["0", "Home"]
+line_end = ["$", "End"]
+
+[visual]
+delete = "d"
+yank = "y"
+
+[browser]
+rename = "R"
+delete = "Delete"
+open = "Enter"
+close = "Esc"
+up = ["k", "Up"]
+down = ["j", "Down"]
