@@ -1303,7 +1303,7 @@ fn draw_footer(frame: &mut Frame, app: &App, area: Rect, theme: Theme) {
 }
 
 fn draw_title_dialog(frame: &mut Frame, input: &str, theme: Theme) {
-    let area = centered_rect(64, 7, frame.area());
+    let area = centered_fixed_height_rect(64, 7, frame.area());
     frame.render_widget(Clear, area);
     let block = Block::default()
         .title(" New note ")
@@ -1320,7 +1320,11 @@ fn draw_title_dialog(frame: &mut Frame, input: &str, theme: Theme) {
         ]),
         inner,
     );
-    frame.set_cursor_position((inner.x + 2 + input.width() as u16, inner.y + 2));
+    let cursor_x = inner.x + 2 + input.width() as u16;
+    frame.set_cursor_position((
+        cursor_x.min(inner.right().saturating_sub(1)),
+        (inner.y + 2).min(inner.bottom().saturating_sub(1)),
+    ));
 }
 
 fn draw_browser(
@@ -1443,7 +1447,7 @@ fn matching_line<'a>(body: &'a str, query: &str) -> &'a str {
 }
 
 fn draw_rename_dialog(frame: &mut Frame, input: &str, theme: Theme) {
-    let area = centered_rect(62, 7, frame.area());
+    let area = centered_fixed_height_rect(62, 7, frame.area());
     frame.render_widget(Clear, area);
     let block = Block::default()
         .title(" Rename note ")
@@ -1459,6 +1463,21 @@ fn draw_rename_dialog(frame: &mut Frame, input: &str, theme: Theme) {
     );
     let cursor_x = inner.x + 2 + input.width() as u16;
     frame.set_cursor_position((cursor_x.min(inner.right().saturating_sub(1)), inner.y));
+}
+
+fn centered_fixed_height_rect(percent_x: u16, height: u16, area: Rect) -> Rect {
+    let height = height.min(area.height);
+    let y = area.y + area.height.saturating_sub(height) / 2;
+    let vertical = Rect::new(area.x, y, area.width, height);
+
+    Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([
+            Constraint::Percentage((100 - percent_x) / 2),
+            Constraint::Percentage(percent_x),
+            Constraint::Percentage((100 - percent_x) / 2),
+        ])
+        .split(vertical)[1]
 }
 
 fn centered_rect(percent_x: u16, percent_y: u16, area: Rect) -> Rect {
